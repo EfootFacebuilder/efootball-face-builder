@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-mute-300 antialiased;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  @apply outline-none;
+}
+
+:focus-visible {
+  @apply ring-2 ring-volt-400 ring-offset-2 ring-offset-ink-950;
+}
+
+::selection {
+  @apply bg-volt-600 text-white;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-ink-500 bg-ink-800 px-4 py-3 text-base text-white placeholder:text-mute-500 focus:border-volt-500;
+  }
+  .hairline {
+    @apply border border-ink-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
