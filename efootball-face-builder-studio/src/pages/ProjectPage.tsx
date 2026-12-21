@@ -83,7 +83,7 @@ export default function ProjectPage() {
         {tab === 'viewer' && (
           <div className="h-full">
             <Suspense fallback={<FullPageSpinner label="Loading 3D viewer…" />}>
-              <HeadViewer />
+              <HeadViewer project={project} />
             </Suspense>
           </div>
         )}
