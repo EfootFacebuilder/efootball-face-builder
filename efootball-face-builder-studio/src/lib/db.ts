@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import type { TemplateRecord } from '@/modules/template'
 import type { Project } from './types'
 
 interface StudioDB extends DBSchema {
@@ -7,10 +8,14 @@ interface StudioDB extends DBSchema {
     value: Project
     indexes: { 'by-updated': number }
   }
+  templates: {
+    key: string
+    value: TemplateRecord
+  }
 }
 
 const DB_NAME = 'efb-studio'
-const DB_VERSION = 1
+const DB_VERSION = 2
 
 let dbPromise: Promise<IDBPDatabase<StudioDB>> | null = null
 
@@ -19,9 +24,14 @@ function getDb() {
     return Promise.reject(new Error('This browser does not support local storage (IndexedDB).'))
   }
   dbPromise ??= openDB<StudioDB>(DB_NAME, DB_VERSION, {
-    upgrade(db) {
-      const store = db.createObjectStore('projects', { keyPath: 'id' })
-      store.createIndex('by-updated', 'updatedAt')
+    upgrade(db, oldVersion) {
+      if (oldVersion < 1) {
+        const store = db.createObjectStore('projects', { keyPath: 'id' })
+        store.createIndex('by-updated', 'updatedAt')
+      }
+      if (oldVersion < 2) {
+        db.createObjectStore('templates', { keyPath: 'id' })
+      }
     },
   }).catch((err) => {
     dbPromise = null
@@ -57,4 +67,23 @@ export async function deleteProject(id: string): Promise<void> {
 
 export async function clearAllProjects(): Promise<void> {
   await (await getDb()).clear('projects')
+}
+
+export async function getTemplate(): Promise<TemplateRecord | undefined> {
+  return (await getDb()).get('templates', 'active')
+}
+
+export async function saveTemplate(record: TemplateRecord): Promise<void> {
+  try {
+    await (await getDb()).put('templates', record)
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'QuotaExceededError') {
+      throw new Error('Not enough device storage to save this template.')
+    }
+    throw err
+  }
+}
+
+export async function deleteTemplate(): Promise<void> {
+  await (await getDb()).delete('templates', 'active')
 }
