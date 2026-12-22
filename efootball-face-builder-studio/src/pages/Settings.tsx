@@ -71,7 +71,7 @@ export default function Settings() {
             </div>
           </div>
           <Row k="Version" v={__APP_VERSION__} />
-          <Row k="Phase" v="02 — Face from photo (in progress)" />
+          <Row k="Phase" v="02 — Face from photo (in progress) v2" />
           <Row k="Build date" v={__BUILD_DATE__} />
           <Row k="Install status" v={installed ? 'Installed' : canInstall ? 'Can be installed' : 'Open in browser'} />
           {canInstall && (
@@ -109,92 +109,4 @@ export default function Settings() {
           <div className="space-y-2 p-4">
             <input ref={fileRef} type="file" accept=".glb,model/gltf-binary" className="hidden" onChange={(e) => void onPick(e)} />
             <Button block icon="cube" loading={importing} onClick={() => fileRef.current?.click()}>
-              {template ? 'Replace template (.glb)' : 'Import template (.glb)'}
-            </Button>
-            {template && (
-              <Button
-                block
-                variant="danger"
-                icon="trash"
-                onClick={async () => {
-                  try {
-                    await deleteTemplate()
-                    setTemplate(null)
-                    toast.show('Template removed')
-                  } catch (err) {
-                    toast.show(errorMessage(err), 'error')
-                  }
-                }}
-              >
-                Remove template
-              </Button>
-            )}
-          </div>
-        </Card>
-
-        <Card title="Storage">
-          <Row k="Projects" v={String(projects.length)} />
-          {usage && <Row k="Used by this app" v={`${formatBytes(usage.used)} of ${formatBytes(usage.quota)}`} />}
-          <p className="px-4 pb-3 text-xs text-mute-500">Everything is stored on this device in IndexedDB. Nothing is uploaded.</p>
-          <div className="p-4 pt-1">
-            <Button block variant="danger" icon="trash" disabled={projects.length === 0} onClick={() => setConfirmClear(true)}>
-              Delete all projects
-            </Button>
-          </div>
-        </Card>
-
-        <Card title="Roadmap">
-          <p className="px-4 pt-3 text-xs text-mute-500">Not built yet. These are planned for later phases, not working features.</p>
-          <ul className="divide-y divide-ink-600">
-            {ROADMAP.map((m) => (
-              <li key={m.id} className="flex items-start justify-between gap-3 px-4 py-3">
-                <div>
-                  <p className="text-sm font-medium text-white">{m.name}</p>
-                  <p className="text-xs text-mute-500">{m.description}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-ink-600 px-2.5 py-1 text-xs text-mute-400">Phase {String(m.phase).padStart(2, '0')}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-
-      <ConfirmSheet
-        open={confirmClear}
-        danger
-        title="Delete all projects?"
-        text={`${projects.length} project${projects.length === 1 ? '' : 's'} and all their photos will be removed from this device. This cannot be undone.`}
-        confirmLabel="Delete everything"
-        onClose={() => setConfirmClear(false)}
-        onConfirm={async () => {
-          try {
-            await clearAll()
-            toast.show('All projects deleted')
-          } catch (err) {
-            toast.show(errorMessage(err), 'error')
-          } finally {
-            setConfirmClear(false)
-          }
-        }}
-      />
-    </>
-  )
-}
-
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <h2 className="mb-2 px-1 text-sm font-semibold text-mute-400">{title}</h2>
-      <div className="hairline divide-y divide-ink-600 overflow-hidden rounded-xl bg-ink-800">{children}</div>
-    </section>
-  )
-}
-
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex justify-between gap-4 px-4 py-3 text-sm">
-      <span className="text-mute-500">{k}</span>
-      <span className="text-right font-medium text-white">{v}</span>
-    </div>
-  )
-}
+              {tem
