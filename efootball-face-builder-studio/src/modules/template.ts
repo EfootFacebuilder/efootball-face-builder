@@ -27,12 +27,26 @@ export interface TemplateInfo {
   warnings: string[]
 }
 
+export interface Calibration {
+  version: number
+  skinVertexCount: number
+  /** Per MediaPipe landmark: 3 skin-mesh vertex indices (-1 if the landmark hit nothing). */
+  triangles: Int32Array
+  /** Per landmark: 3 barycentric weights for those vertices. */
+  weights: Float32Array
+  hits: number
+  total: number
+  /** Small JPEG of the template render with detected landmarks drawn on it. */
+  preview: Blob | null
+}
+
 export interface TemplateRecord {
   id: 'active'
   name: string
   blob: Blob
   info: TemplateInfo
   importedAt: number
+  calibration?: Calibration
 }
 
 interface GltfAccessor {
