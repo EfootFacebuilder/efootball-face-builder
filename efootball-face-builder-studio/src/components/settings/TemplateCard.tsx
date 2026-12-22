@@ -86,7 +86,7 @@ export function TemplateCard() {
           </>
         )}
         <div className="space-y-2 p-4">
-          <input ref={fileRef} type="file" accept=".glb,model/gltf-binary" className="hidden" onChange={(e) => void onPick(e)} />
+          <input ref={fileRef} type="file" accept="*/*" className="hidden" onChange={(e) => void onPick(e)} />
           <Button block icon="cube" loading={importing} onClick={() => fileRef.current?.click()}>
             {template ? 'Replace template (.glb)' : 'Import template (.glb)'}
           </Button>
